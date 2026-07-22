@@ -28,6 +28,14 @@ Managed settings are delivered from the server at startup and refreshed hourly. 
 new developer opens Claude Code → the marketplace is already registered and the plugin is
 enabled → the first Hub call runs a one-time OAuth login.
 
+## Org policy (`claudeMd`)
+
+The live managed settings also carry a `claudeMd` key — a short org-wide CLAUDE.md delivered
+to every Claude Code session (reply in the user's language, but write everything that lands in
+files in English; no AI/`Co-Authored-By` attribution in commits). The authoritative value is
+edited in the console's managed-settings editor, which keeps its own version history — it is
+intentionally **not** mirrored here to avoid drift. See the console for the current text.
+
 ## Plan availability
 
 `extraKnownMarketplaces` / `enabledPlugins` in managed settings are a Team/Enterprise feature
