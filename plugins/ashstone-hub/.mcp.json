@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ashstone-hub": {
+      "type": "http",
+      "url": "https://hub.ashstonestudios.com/mcp"
+    }
+  }
+}

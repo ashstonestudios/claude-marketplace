@@ -1,0 +1,8 @@
+{
+  "name": "ashstone-hub",
+  "description": "Подключает Ashstone Hub (MCP) к Claude Code: документы, промпты, киты, поиск.",
+  "version": "1.0.0",
+  "author": { "name": "Ashstone Studios", "email": "ai@ashstonestudios.com" },
+  "homepage": "https://hub.ashstonestudios.com",
+  "repository": "https://github.com/ashstonestudios/claude-marketplace"
+}
