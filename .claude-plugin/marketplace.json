@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "ashstone",
-  "description": "Приватный маркетплейс Ashstone Studios: общий инструментарий Claude Code для команды.",
+  "description": "Ashstone Studios' private marketplace: shared Claude Code tooling for the team.",
   "owner": { "name": "Ashstone Studios", "email": "ai@ashstonestudios.com" },
   "plugins": [
     {
       "name": "ashstone-hub",
       "source": "./plugins/ashstone-hub",
-      "description": "Ashstone Hub — документы, промпты, киты и инструменты студии прямо в Claude (через MCP).",
+      "description": "Ashstone Hub in Claude — documents, prompts, Work Kits, and studio tools over MCP.",
       "version": "1.0.0"
     }
   ]

@@ -1,33 +1,35 @@
 # ashstone-hub
 
-Подключает **Ashstone Hub** к Claude Code и claude.ai через MCP: документы, промпты,
-Work Kits, заметки и поиск по ним — прямо в чате, от вашего имени и с вашими правами.
+Connects **Ashstone Hub** to Claude Code and claude.ai over MCP: documents, prompts,
+Work Kits, notes, and search across them — right in the chat, acting as you and with your
+own permissions.
 
-## Что внутри
+## What's inside
 
-Плагин несёт конфигурацию MCP-сервера Хаба (`.mcp.json`) — streamable HTTP на
-`https://hub.ashstonestudios.com/mcp`. Больше ставить ничего не нужно.
+The plugin ships the Hub's MCP server configuration (`.mcp.json`) — streamable HTTP at
+`https://hub.ashstonestudios.com/mcp`. Nothing else to install.
 
-## Как подключиться
+## Connecting
 
-Обычно плагин уже включён у вас автоматически (через настройки организации). При первом
-обращении к Хабу откроется браузер с входом в Хаб — **войдите под собой и нажмите
-«Разрешить»**. Это разовый шаг: дальше Claude работает от вашего имени, видит ровно то,
-что видите вы на сайте (шаринг и роли соблюдаются).
+Normally the plugin is already enabled for you (via your organization's settings). The first
+time Claude reaches the Hub, a browser opens with the Hub login — **sign in as yourself and
+click "Authorize"**. This is a one-time step: from then on Claude acts as you and sees exactly
+what you see on the site (sharing and roles are enforced).
 
-Если плагин не включён, добавьте его вручную:
+If the plugin isn't enabled, add it manually:
 
 ```
 /plugin marketplace add ashstonestudios/claude-marketplace
 /plugin install ashstone-hub@ashstone
 ```
 
-## Запасной путь (без OAuth)
+## Fallback (no OAuth)
 
-Если нужен ручной токен (например, в редакторе без OAuth-потока) — заведите персональный
-токен в Хабе: **Settings → AI Access → Generate**, и вставьте выданный `Authorization: Bearer …`
-в конфиг MCP вашего клиента. Токен действует от вашего имени; храните его как пароль.
+If you need a manual token (for example, an editor without the OAuth flow), create a personal
+token in the Hub — **Settings → AI Access → Generate** — and put the resulting
+`Authorization: Bearer …` header into your client's MCP config. The token acts as you; treat
+it like a password.
 
-## Поддержка
+## Support
 
-Вопросы — в канал **#ai** или Алексею.
+Questions — the **#ai** channel or Alexey.

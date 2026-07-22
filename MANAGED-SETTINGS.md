@@ -1,0 +1,50 @@
+# Org rollout (managed settings)
+
+To make every developer pick up this marketplace **automatically** with the plugin enabled —
+no manual commands — add the block below to the organization's managed settings once.
+
+## Where to paste it
+
+**claude.ai → Admin Settings → Claude Code → Managed settings** (requires organization
+owner/admin access). A JSON editor opens — **merge** this block into the existing JSON
+(without overwriting other keys) and save.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "ashstone": {
+      "source": { "source": "github", "repo": "ashstonestudios/claude-marketplace" }
+    }
+  },
+  "enabledPlugins": { "ashstone-hub@ashstone": true }
+}
+```
+
+- `extraKnownMarketplaces` — registers the marketplace for everyone automatically (no
+  `/plugin marketplace add`).
+- `enabledPlugins` — enables the plugin by default (no `/plugin install`).
+
+Managed settings are delivered from the server at startup and refreshed hourly. After that a
+new developer opens Claude Code → the marketplace is already registered and the plugin is
+enabled → the first Hub call runs a one-time OAuth login.
+
+## Plan availability
+
+`extraKnownMarketplaces` / `enabledPlugins` in managed settings are a Team/Enterprise feature
+(we're on Team). The "Managed settings" editor is visible to the organization owner in the
+admin console. If it isn't available, or force-enable doesn't take effect, use the fallback.
+
+## Fallback (if managed settings aren't available)
+
+Commit the same block into `.claude/settings.json` of the active theme repos. Then, on first
+folder-trust, Claude Code prompts the developer to install the marketplace/plugin in one
+click. Slightly less automatic, but almost frictionless.
+
+## Updates and the private repo
+
+- The repo is private; every developer has access through membership in the `ashstonestudios`
+  GitHub org.
+- The plugin carries an explicit version — an update ships only when we bump it.
+- Background auto-update of a private repo over HTTPS can be flaky; refresh the catalog
+  manually with `/plugin marketplace update ashstone`. If auto-update becomes important, we'll
+  switch the source to SSH.

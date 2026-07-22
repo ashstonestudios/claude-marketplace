@@ -1,6 +1,6 @@
 {
   "name": "ashstone-hub",
-  "description": "Подключает Ashstone Hub (MCP) к Claude Code: документы, промпты, киты, поиск.",
+  "description": "Connects Ashstone Hub (MCP) to Claude Code: documents, prompts, Work Kits, search.",
   "version": "1.0.0",
   "author": { "name": "Ashstone Studios", "email": "ai@ashstonestudios.com" },
   "homepage": "https://hub.ashstonestudios.com",

@@ -1,31 +1,30 @@
 # Ashstone Claude Code Marketplace
 
-Приватный маркетплейс плагинов Claude Code для Ashstone Studios. Через него студия
-раздаёт разработчикам общий инструментарий Claude Code и держит его в актуальном
-состоянии — без ручной настройки на каждой машине.
+Ashstone Studios' private Claude Code plugin marketplace. It distributes shared Claude Code
+tooling to the team and keeps it up to date — no per-machine setup.
 
-Ведёт AI-команда. Обычно вы получаете его **автоматически** (через managed settings
-организации): при первом запуске Claude Code маркетплейс уже зарегистрирован, а нужные
-плагины включены.
+Maintained by the AI team. You normally receive it **automatically** (via the organization's
+managed settings): on first Claude Code launch the marketplace is already registered and the
+relevant plugins are enabled.
 
-## Плагины
+## Plugins
 
-| Плагин | Назначение |
+| Plugin | Purpose |
 | --- | --- |
-| [`ashstone-hub`](plugins/ashstone-hub) | Подключает Ashstone Hub (MCP): документы, промпты, Work Kits, поиск. |
+| [`ashstone-hub`](plugins/ashstone-hub) | Connects Ashstone Hub (MCP): documents, prompts, Work Kits, search. |
 
-## Ручная установка (если не пришло автоматически)
+## Manual install (if it didn't arrive automatically)
 
 ```
 /plugin marketplace add ashstonestudios/claude-marketplace
 /plugin install ashstone-hub@ashstone
 ```
 
-## Обновления
+## Updates
 
-У плагинов проставлена явная версия — вы получаете обновление, когда мы её поднимаем.
-Освежить каталог вручную: `/plugin marketplace update ashstone`.
+Plugins carry an explicit version — you get an update when we bump it. Refresh the catalog
+manually with `/plugin marketplace update ashstone`.
 
-## Раскатка на организацию
+## Org rollout
 
-Блок для админ-консоли — в [`MANAGED-SETTINGS.md`](MANAGED-SETTINGS.md).
+The admin-console block is in [`MANAGED-SETTINGS.md`](MANAGED-SETTINGS.md).
