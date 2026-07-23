@@ -16,17 +16,26 @@ owner/admin access). A JSON editor opens — **merge** this block into the exist
       "source": { "source": "github", "repo": "ashstonestudios/claude-marketplace" }
     }
   },
-  "enabledPlugins": { "ashstone-hub@ashstone": true }
+  "enabledPlugins": { "ashstone-hub@ashstone": true },
+  "deniedMcpServers": [{ "serverName": "claude.ai Ashstone Hub" }]
 }
 ```
 
 - `extraKnownMarketplaces` — registers the marketplace for everyone automatically (no
   `/plugin marketplace add`).
 - `enabledPlugins` — enables the plugin by default (no `/plugin install`).
+- `deniedMcpServers` — blocks the claude.ai **connector** of the same Hub inside Claude Code
+  only. Without it, Claude Code pulls the org connector in alongside the plugin (same URL),
+  the connector wins the duplicate resolution while the plugin is hidden — and users see
+  "claude.ai Ashstone Hub — needs authentication" instead of the working plugin. The connector
+  itself stays untouched on claude.ai web/desktop/mobile.
 
 Managed settings are delivered from the server at startup and refreshed hourly. After that a
 new developer opens Claude Code → the marketplace is already registered and the plugin is
-enabled → the first Hub call runs a one-time OAuth login.
+enabled. The first login is manual and one-time per machine: `/mcp` → `ashstone-hub` →
+Authenticate (or `claude mcp login ashstone-hub` in the terminal) → browser opens → Allow.
+The token is machine-wide: the VS Code extension and all future sessions reuse it. Note that
+an already-open session does not pick the server up — start a new one.
 
 ## Org policy (`claudeMd`)
 
