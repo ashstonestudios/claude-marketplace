@@ -1,43 +1,48 @@
-# Org rollout (managed settings)
+# Org rollout
 
-To make every developer pick up this marketplace **automatically** with the plugin enabled —
-no manual commands — add the block below to the organization's managed settings once.
+The marketplace is distributed through the claude.ai admin console's **plugin directory** —
+Anthropic clones and syncs this GitHub repo **server-side** and serves the plugins from its
+own infrastructure. Members need **no git, no GitHub account and no access to this repo**.
 
-## Where to paste it
+## Primary path: the console plugin directory
 
-**claude.ai → Admin Settings → Claude Code → Managed settings** (requires organization
-owner/admin access). A JSON editor opens — **merge** this block into the existing JSON
-(without overwriting other keys) and save.
+**claude.ai → Admin Settings → Libraries & Access → Plugins** (organization owner/admin):
+
+1. **Add plugins** → GitHub marketplace → `ashstonestudios/claude-marketplace`.
+2. Keep **Sync automatically** enabled (the directory re-syncs when a version bump lands on
+   the default branch; **Re-sync** forces it manually).
+3. Set the plugin's **User access** to **Installed by default** (members can disable it) or
+   **Required** (they can't).
+
+How it reaches each surface:
+
+- **Claude Desktop / claude.ai web** — the plugin auto-installs on the member's next session.
+- **Claude Code (CLI / VS Code)** — the org directory does NOT auto-install; each member
+  installs once: `/plugin` → find **Ashstone hub** in the organization catalog → **Install**
+  (one click, no git involved). Then the one-time login: new session → `/mcp` →
+  `ashstone-hub` → **Authenticate** → browser opens → Allow. The token is machine-wide:
+  the VS Code extension and all future sessions reuse it. An already-open session does not
+  pick up newly delivered plugins — start a new one.
+
+## Managed settings (Admin Settings → Claude Code → Managed settings)
+
+The managed-settings JSON now carries only two things — do **not** re-add the marketplace
+there (see "Legacy path" below):
 
 ```json
 {
-  "extraKnownMarketplaces": {
-    "ashstone": {
-      "source": { "source": "github", "repo": "ashstonestudios/claude-marketplace" }
-    }
-  },
-  "enabledPlugins": { "ashstone-hub@ashstone": true },
+  "channelsEnabled": true,
   "deniedMcpServers": [{ "serverName": "claude.ai Ashstone Hub" }]
 }
 ```
 
-- `extraKnownMarketplaces` — registers the marketplace for everyone automatically (no
-  `/plugin marketplace add`).
-- `enabledPlugins` — enables the plugin by default (no `/plugin install`).
 - `deniedMcpServers` — blocks the claude.ai **connector** of the same Hub inside Claude Code
   only. Without it, Claude Code pulls the org connector in alongside the plugin (same URL),
   the connector wins the duplicate resolution while the plugin is hidden — and users see
   "claude.ai Ashstone Hub — needs authentication" instead of the working plugin. The connector
   itself stays untouched on claude.ai web/desktop/mobile.
 
-Managed settings are delivered from the server at startup and refreshed hourly. After that a
-new developer opens Claude Code → the marketplace is already registered and the plugin is
-enabled. The first login is manual and one-time per machine: `/mcp` → `ashstone-hub` →
-Authenticate (or `claude mcp login ashstone-hub` in the terminal) → browser opens → Allow.
-The token is machine-wide: the VS Code extension and all future sessions reuse it. Note that
-an already-open session does not pick the server up — start a new one.
-
-## Org policy (`claudeMd`)
+### Org policy (`claudeMd`)
 
 The live managed settings also carry a `claudeMd` key — a short org-wide CLAUDE.md delivered
 to every Claude Code session (reply in the user's language, but write everything that lands in
@@ -45,23 +50,19 @@ files in English; no AI/`Co-Authored-By` attribution in commits). The authoritat
 edited in the console's managed-settings editor, which keeps its own version history — it is
 intentionally **not** mirrored here to avoid drift. See the console for the current text.
 
-## Plan availability
+## Legacy path: `extraKnownMarketplaces` (do not use)
 
-`extraKnownMarketplaces` / `enabledPlugins` in managed settings are a Team/Enterprise feature
-(we're on Team). The "Managed settings" editor is visible to the organization owner in the
-admin console. If it isn't available, or force-enable doesn't take effect, use the fallback.
+Registering this repo via `extraKnownMarketplaces` + `enabledPlugins` in managed settings
+makes **each client clone the repo itself over git**. For a private repo that requires git
+installed, GitHub credentials cached and membership in the GitHub org on every machine — and
+when any of those is missing the fetch fails **silently**: `/plugin` and `/mcp` just show
+nothing. This hit most Windows machines in practice. It also duplicates the marketplace when
+the console directory is active. Keep the marketplace out of managed settings; the console
+directory is the single distribution channel.
 
-## Fallback (if managed settings aren't available)
+## Updates and the repo
 
-Commit the same block into `.claude/settings.json` of the active theme repos. Then, on first
-folder-trust, Claude Code prompts the developer to install the marketplace/plugin in one
-click. Slightly less automatic, but almost frictionless.
-
-## Updates and the private repo
-
-- The repo is private; every developer has access through membership in the `ashstonestudios`
-  GitHub org.
-- The plugin carries an explicit version — an update ships only when we bump it.
-- Background auto-update of a private repo over HTTPS can be flaky; refresh the catalog
-  manually with `/plugin marketplace update ashstone`. If auto-update becomes important, we'll
-  switch the source to SSH.
+- The repo stays private; the console directory makes that invisible to members — only the
+  admins who edit the marketplace need GitHub access.
+- A plugin update ships when we bump its `version` and merge to the default branch; the
+  directory picks it up on sync.
