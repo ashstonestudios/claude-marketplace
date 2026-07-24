@@ -3,10 +3,9 @@
 Ashstone Studios' private Claude Code plugin marketplace. It distributes shared Claude Code
 tooling to the team and keeps it up to date — no per-machine setup.
 
-Maintained by the AI team. The organization's plugin directory serves this marketplace to
-every member from Anthropic's servers — you need no git and no access to this repo. In
-Claude Desktop and claude.ai the plugins install automatically; in Claude Code you install
-them once from the catalog (below).
+Maintained by the AI team. In Claude Desktop and claude.ai the plugins install automatically
+(served from Anthropic's servers via the org plugin directory). In Claude Code the marketplace
+is pre-registered by the organization's managed settings and you install once from the catalog.
 
 ## Plugins
 
@@ -16,21 +15,34 @@ them once from the catalog (below).
 
 ## Install in Claude Code
 
-1. `/plugin` → find **Ashstone hub** in the organization catalog → **Install**.
+1. `/plugin` → **Discover** → find **Ashstone hub** → **Install**.
 2. New session → `/mcp` → `ashstone-hub` → **Authenticate** → browser opens → Allow.
    The login is one-time per machine; the VS Code extension and future sessions reuse it.
 
-Fallback via git (needs git + membership in the `ashstonestudios` GitHub org):
+If Discover finds nothing, the catalog fetch failed silently: it needs git installed, GitHub
+credentials cached and membership in the `ashstonestudios` GitHub org (this repo is private).
+Either fix that and register the marketplace manually:
 
 ```
 /plugin marketplace add ashstonestudios/claude-marketplace
 /plugin install ashstone-hub@ashstone
 ```
 
+…or skip the marketplace and connect the Hub MCP directly — no git and no token, the server
+runs OAuth in the browser:
+
+```
+claude mcp add --scope user --transport http ashstone-hub https://hub.ashstonestudios.com/mcp
+```
+
+then new session → `/mcp` → `ashstone-hub` → **Authenticate**. (Remove this manual server
+with `claude mcp remove ashstone-hub` if you later switch to the plugin — same name, the
+manual entry shadows it.)
+
 ## Updates
 
-Plugins carry an explicit version — you get an update when we bump it. The org directory
-re-syncs on its own; a git-added catalog refreshes with `/plugin marketplace update ashstone`.
+Plugins carry an explicit version — you get an update when we bump it. Refresh the catalog
+manually with `/plugin marketplace update ashstone`.
 
 ## Org rollout
 
