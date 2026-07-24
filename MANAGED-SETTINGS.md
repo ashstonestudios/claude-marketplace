@@ -40,10 +40,10 @@ existing JSON (without overwriting other keys):
 ```
 
 - `extraKnownMarketplaces` — registers the marketplace on every Claude Code client at startup.
-  The client then fetches the repo **itself over git**: the machine needs git installed,
-  GitHub credentials cached and membership in the `ashstonestudios` GitHub org. When any of
-  those is missing the fetch fails **silently** — `/plugin` and `/mcp` just show nothing
-  (typical on fresh Windows machines; see "Members without GitHub access" below).
+  The client then fetches the repo **itself over git**. The repo is public, so no GitHub
+  account or credentials are needed — but the machine does need **git installed**; without it
+  the fetch fails **silently** — `/plugin` and `/mcp` just show nothing (typical on fresh
+  Windows machines; see "Machines without git" below).
 - `enabledPlugins` — marks the plugin enabled by default. In practice current CLI builds
   still require the one-time manual install: `/plugin` → **Ashstone hub** → **Install**,
   then new session → `/mcp` → `ashstone-hub` → **Authenticate** (browser opens → Allow).
@@ -64,23 +64,28 @@ files in English; no AI/`Co-Authored-By` attribution in commits). The authoritat
 edited in the console's managed-settings editor, which keeps its own version history — it is
 intentionally **not** mirrored here to avoid drift. See the console for the current text.
 
-## Members without GitHub access
+## Machines without git
 
-Members outside the `ashstonestudios` GitHub org (or on machines without git) cannot fetch
-this private repo, so the Claude Code marketplace path is dead for them. They connect the Hub
-MCP directly instead — no token needed, the server runs OAuth:
+On a machine without git the Claude Code marketplace path is dead (the fetch fails silently).
+Either install [Git for Windows](https://git-scm.com/downloads/win), or connect the Hub MCP
+directly — no token needed, the server runs OAuth:
 
 ```
 claude mcp add --scope user --transport http ashstone-hub https://hub.ashstonestudios.com/mcp
 ```
 
 then new session → `/mcp` → `ashstone-hub` → **Authenticate**. Full instructions live in the
-Hub guide "Подключите хаб к AI-ассистенту". Long-term alternatives: add them to the GitHub
-org, or make this repo public.
+Hub guide "Подключите хаб к AI-ассистенту".
+
+## Public repo policy
+
+The repo is **public** (since 2026-07-24) so any machine can clone it anonymously. Therefore
+it carries only generic, non-sensitive tooling: no client names, no internal processes, no
+Work Kit content. Anything company-internal ships through the Hub (Work Kits) under access
+control — never through this marketplace.
 
 ## Updates
 
 - A plugin update ships when we bump its `version` and merge to the default branch. The
   console directory re-syncs on its own; Claude Code refreshes with
-  `/plugin marketplace update ashstone` (background auto-update of a private repo over HTTPS
-  can be flaky).
+  `/plugin marketplace update ashstone`.

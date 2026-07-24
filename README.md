@@ -1,7 +1,12 @@
 # Ashstone Claude Code Marketplace
 
-Ashstone Studios' private Claude Code plugin marketplace. It distributes shared Claude Code
+Ashstone Studios' Claude Code plugin marketplace. It distributes shared Claude Code
 tooling to the team and keeps it up to date — no per-machine setup.
+
+The repo is public so that any machine can fetch the catalog anonymously — it carries only
+generic, non-sensitive tooling. Anything company-internal ships through the Hub (Work Kits)
+under access control, never through this marketplace. The plugins are useless without an
+Ashstone Hub account: the MCP server authenticates every user via OAuth.
 
 Maintained by the AI team. In Claude Desktop and claude.ai the plugins install automatically
 (served from Anthropic's servers via the org plugin directory). In Claude Code the marketplace
@@ -19,9 +24,9 @@ is pre-registered by the organization's managed settings and you install once fr
 2. New session → `/mcp` → `ashstone-hub` → **Authenticate** → browser opens → Allow.
    The login is one-time per machine; the VS Code extension and future sessions reuse it.
 
-If Discover finds nothing, the catalog fetch failed silently: it needs git installed, GitHub
-credentials cached and membership in the `ashstonestudios` GitHub org (this repo is private).
-Either fix that and register the marketplace manually:
+If Discover finds nothing, the catalog fetch failed silently — usually git is missing on the
+machine (the repo itself is public, no GitHub account needed). Either install git and register
+the marketplace manually:
 
 ```
 /plugin marketplace add ashstonestudios/claude-marketplace
