@@ -60,8 +60,10 @@ word the Hub shows for it («Нужен ответ», «На проверке»,
 | prod, staging | рабочий сайт, тестовая копия сайта |
 
 **As long as the situation needs.** Sometimes the headline alone; at most three summary lines. Everything the reader
-needs to decide goes above the fold; everything else (PR and issue numbers, commits, paths, scopes, run ids, the long
-why) goes to `details`.
+needs to decide goes above the fold. `details` is for the person too: in their language, in plain words and steps,
+formatted like card text, never notes for agents. The technical trail (PR and issue numbers, commits, paths, scopes,
+commands, run ids, tool calls) goes to `technical`, which the Hub shows under its own closed, grey fold «Технические
+подробности», or stays in your own files. A person must never need `technical` to act.
 
 **Write like a colleague, in sentences.** No bold labels on every line («**Setup guide (Pro):**», «Открытый момент:»),
 no «Почему:» or «Why:» boilerplate, no filler, no hype, no apologies.
@@ -84,7 +86,8 @@ there: no notes to yourself, no tool names, no "the agent will then". When the f
 ## The shape of each kind
 
 - **Decision** (ask-person, decision): a question with «?», 0–3 summary lines, 2–4 options `{label, effect}`,
-  `recommendation {option, reason}`, an example (before → after) when it helps, links, details.
+  `recommendation {option, reason}`, an example (before → after) when it helps, links, details for the person,
+  technical for the trail.
 - **Request to do something** (ask-person, blocking or decision): the headline names the reader's own act and what it
   unblocks, with «?»; the summary says where and how, with the place as a line's link; the options are the reader's
   answers («done», what else may happen), each with its effect, and a recommendation like a decision's.
@@ -127,7 +130,8 @@ Good:
 - recommendation: «Выпускаем» — «проверка кода одобрила правку без блокеров, а оставшийся пробел объясняет текст в
   статусе приложения.» (Both facts are ones the session has; a reason you cannot source is a guess.)
 - links: «PR «Cart drawer admin» (#123)»
-- details: App embed, the access scope the app needs, the code review.
+- details: what turning the offers on looks like for a merchant, in two short steps.
+- technical: App embed, the access scope the app needs, the code review.
 
 ### A choice the reader has to picture
 
@@ -167,7 +171,7 @@ forms 7/7); explained: CDN e-mail obfuscation (live only)…»
 
 Good: headline «example.com переходит на новую сборку; посетители разницы не заметят. Переключаем?»; one summary line
 «Сайт из 3 страниц пересобран на Astro; вид совпадает до пикселя, все 27 сценариев и 7 форм работают.»; the commits
-and the explained differences in Details.
+and the explained differences in `technical`.
 
 ### A run report (English)
 
@@ -178,7 +182,7 @@ Good: headline «The Posts block works in the WordPress 7 editor again; customer
 is released». The two needs_person items come first, as actions: «Release version 1.4.2 — merge the grid fix, bump the
 version, build and publish», «Check the two «empty block» tickets». Links: «the grid fix (PR #124)», «the layout picker
 fix, already on master (def5678)». Not checked, in one short line: customers' own sites, other themes, older WordPress,
-other browsers. The cause and the commits go to Details.
+other browsers. The cause and the commits go to `technical`.
 
 ### A reply in a thread
 
@@ -192,5 +196,6 @@ you expect to have happened («исключение снято»).
 
 ## What the Hub checks
 
-Only shapes and lengths; when it refuses a message, its error says what to fix. The wording, and the outsider test,
-are yours.
+Shapes, lengths and the language: for a reader who reads Russian it refuses a question line with no Cyrillic, English
+prose in the summary, options or reason, and `details` that are mostly Latin outside code (`technical` is never
+checked). When it refuses a message, its error says what to fix. The wording, and the outsider test, are yours.
