@@ -1,6 +1,6 @@
 ---
 name: writing-to-people
-description: Load before you write to a person through the Hub's tools - an ask-person question, a request-approval, a run report (submit-run-report), a Report note (create-report) - or in a task card comment or a card's thread. How to write a message an outsider understands at a glance, with bad and good examples.
+description: Load before you write to a person through the Hub's tools - an ask-person question, a request-approval, a run report (submit-run-report), a Report note (create-report) - or in a task card for a person, its comment or its thread. How to write a message an outsider understands at a glance, with bad and good examples.
 ---
 
 # Writing to people
@@ -70,7 +70,16 @@ no «Почему:» or «Why:» boilerplate, no filler, no hype, no apologies.
 action is a request. Don't add «Позже» as an option: the card has Skip and Tomorrow.
 
 **The reader's language and form.** Write in the language the Hub names for the person, and in Russian say «вы»
-throughout, in the options too.
+throughout, in the options too. Names in the Hub are in English, whoever reads them: a board's name, a task card's
+title, and the title of a document, guide, note (not a Report), dataset or collection. The words a person reads inside
+follow their language: a card's description, its subtasks and comments, questions and reports. A card for a Russian
+reader therefore has an English title over a Russian description.
+
+**Instructions a person follows.** One or two sentences on what and why, then the steps, formatted as Markdown:
+numbered steps, the button or field to find in bold, names and values as `inline code`, anything to copy in a code
+block (the Hub wraps it and adds a copy button), links inside the step that needs them. Nothing meant for agents goes
+there: no notes to yourself, no tool names, no "the agent will then". When the full steps sit in a question's
+`details`, say so in the summary («шаги — в подробной инструкции ниже»), so the reader opens it.
 
 ## The shape of each kind
 
@@ -88,8 +97,11 @@ throughout, in the options too.
 - **Run report** (submit-run-report) and **Report note** (create-report): the headline or title is the outcome and
   what is left for the person; at most three summary lines; what the person must still do is `needs_person`, phrased
   as their action, never `done`; each fact once; what you did not check is short, the reader sees it unfolded.
-- **Reply in a thread, card comment:** free text in short paragraphs, the same principles: the outcome first, no bold
-  labels.
+- **Task card for a person** (create-task-card): an English title naming the work; the description in the reader's
+  language, one or two sentences on what and why, then the steps as above; subtasks the reader ticks, in their
+  language. Questions go in comments with an @mention, not as a separate ask-person.
+- **Reply in a thread, card comment:** Markdown in short paragraphs, the same principles: the outcome first, no bold
+  labels; steps and anything to copy formatted as in an instruction.
 
 ## Examples
 
