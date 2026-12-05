@@ -8,7 +8,7 @@
       "name": "ashstone-hub",
       "source": "./plugins/ashstone-hub",
       "description": "Ashstone Hub in Claude — documents, prompts, Work Kits, and studio tools over MCP. Ships shared studio skills.",
-      "version": "1.2.2"
+      "version": "1.2.3"
     }
   ]
 }

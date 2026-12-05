@@ -37,6 +37,12 @@ clause, lowercase unless it starts with a name. Use only what you know: a reason
 effect sits next to its button, never in a list further down. Options are the reader's own answers, in their voice
 («Попрошу сегодня», «Посмотрю сам»), and they match what the headline asks.
 
+**Show what people will see.** When the decision is about something seen (a page, a theme section, a Hub screen,
+text on a page), attach screenshots to the question: how it is now, and for a change before and after side by side,
+each with a short caption («Сейчас: кнопка под ценой», «После: кнопка рядом с ценой»). Upload each image first and pass
+it in `example` with its kind (before, after). Skip it only for trifles. A reader decides about a screen by looking at
+it, not by reading a description of it.
+
 **Name links by what they open.** «PR «Cart drawer admin» (#123)», «коммит «Картинка для соцсетей без слеша»
 (abc1234)», «карточка «Выбрать аккаунт для оплаты» на доске проекта», «тестовая копия сайта (staging)», «демо темы:
 каталог». An id may follow the name in brackets; never «ссылка», «здесь», a bare number, a bare hash or a pasted URL,
@@ -86,7 +92,8 @@ there: no notes to yourself, no tool names, no "the agent will then". When the f
 ## The shape of each kind
 
 - **Decision** (ask-person, decision): a question with «?», 0–3 summary lines, 2–4 options `{label, effect}`,
-  `recommendation {option, reason}`, an example (before → after) when it helps, links, details for the person,
+  `recommendation {option, reason}`, screenshots (now, or before and after) when it is about something seen, an
+  example (before → after) when it helps, links, details for the person,
   technical for the trail.
 - **Request to do something** (ask-person, blocking or decision): the headline names the reader's own act and what it
   unblocks, with «?»; the summary says where and how, with the place as a line's link; the options are the reader's
