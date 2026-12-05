@@ -79,7 +79,10 @@ action is a request. Don't add «Позже» as an option: the card has Skip an
 
 **The reader's language and form.** Write in the language the Hub names for the person, and in Russian say «вы»
 throughout, in the options too. Names in the Hub are in English, whoever reads them: a board's name, a task card's
-title, and the title of a document, guide, note (not a Report), dataset or collection. The words a person reads inside
+title, and the title of a document, guide, note (not a Report), dataset or collection. They are names, not slugs:
+the product's or project's real name («Shopify Bundles», «Store Backups»), capitalised the way English corporate style
+does, and in the style the rest of that list already uses; never «store backups» or «hub/widgets» beside «Shopify
+Themes». A slug only where something technical needs it. The words a person reads inside
 follow their language: a card's description, its subtasks and comments, questions and reports. A card for a Russian
 reader therefore has an English title over a Russian description.
 
