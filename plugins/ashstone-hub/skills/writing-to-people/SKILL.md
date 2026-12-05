@@ -114,8 +114,8 @@ there: no notes to yourself, no tool names, no "the agent will then". When the f
   labels; steps and anything to copy formatted as in an instruction.
 - **A theme's "Now" line** (set-shopify-theme-stage, set-woo-theme-stage `theme_note`; save-shopify-theme,
   save-woo-theme `note`): English for every reader, but plain English someone outside the build reads at a glance:
-  what is happening and what comes next, in a few words («Fixing the cart drawer, then resubmitting», not «Stage 2
-  review: fixing the cart drawer focus trap, resubmit after QA»). No internal words: focus trap, port, converter run
+  what is happening and what comes next, in at most 40 characters («Fixing cart drawer, then resubmitting», not «Stage
+  2 review: fixing the cart drawer focus trap, resubmit after QA»). No internal words: focus trap, port, converter run
   14, section ids, file names. The same in its details: what was submitted and what the reviewers asked, in plain words.
 
 ## Examples
