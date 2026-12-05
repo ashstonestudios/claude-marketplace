@@ -112,6 +112,11 @@ there: no notes to yourself, no tool names, no "the agent will then". When the f
   language. Questions go in comments with an @mention, not as a separate ask-person.
 - **Reply in a thread, card comment:** Markdown in short paragraphs, the same principles: the outcome first, no bold
   labels; steps and anything to copy formatted as in an instruction.
+- **A theme's "Now" line** (set-shopify-theme-stage, set-woo-theme-stage `theme_note`; save-shopify-theme,
+  save-woo-theme `note`): English for every reader, but plain English someone outside the build reads at a glance:
+  what is happening and what comes next, in a few words («Fixing the cart drawer, then resubmitting», not «Stage 2
+  review: fixing the cart drawer focus trap, resubmit after QA»). No internal words: focus trap, port, converter run
+  14, section ids, file names. The same in its details: what was submitted and what the reviewers asked, in plain words.
 
 ## Examples
 
