@@ -1,6 +1,6 @@
 ---
 name: writing-to-people
-description: Load before you write to a person through the Hub's tools - an ask-person question, a request-approval, a run report (submit-run-report), a Report note (create-report) - or in a task card for a person, its comment or its thread - and when a person works with you live in your session's chat (plain messages there, no question windows). How to write a message an outsider understands at a glance, with bad and good examples.
+description: Load before you write to a person through the Hub's tools - an ask-person question, a request-approval, a run report (submit-run-report), a Report note (create-report) - or in a task card for a person, its comment or its thread - and when a person works with you live in your session's chat (plain messages there; a question window only for an important decision). How to write a message an outsider understands at a glance, with bad and good examples.
 ---
 
 # Writing to people
@@ -30,8 +30,9 @@ that needs few rounds.
   and propose the next step yourself. Never stop at "passed it on, they will answer on the card".
 - One thing per message, addressed to the person in their language. No status lines about them in the third person,
   no internal notes in another language. Read their next message as the reply.
-- No question windows while they are in the conversation: no dialogs, no ask-person questions, no buttons. Those stay
-  for real decisions when the person is not in the conversation.
+- Pick the form by the situation. In ordinary back-and-forth, plain messages, no question windows. A question window
+  (a dialog, an ask-person question, buttons) only for an important decision: money, something that cannot be undone,
+  a choice that blocks work, or one that must stay on record; then use it whether or not the person is in the chat.
 - The card stays the record of what was decided: note the outcome there when it matters.
 
 The principles below hold in the chat too; the shapes of each kind are for what a person reads away from it:
