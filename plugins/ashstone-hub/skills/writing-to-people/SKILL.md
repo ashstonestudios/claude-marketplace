@@ -1,6 +1,6 @@
 ---
 name: writing-to-people
-description: Load before you write to a person through the Hub's tools - an ask-person question, a request-approval, a run report (submit-run-report), a Report note (create-report) - or in a task card for a person, its comment or its thread. How to write a message an outsider understands at a glance, with bad and good examples.
+description: Load before you write to a person through the Hub's tools - an ask-person question, a request-approval, a run report (submit-run-report), a Report note (create-report) - or in a task card for a person, its comment or its thread - and when a person works with you live in your session's chat (plain messages there, no question windows). How to write a message an outsider understands at a glance, with bad and good examples.
 ---
 
 # Writing to people
@@ -19,6 +19,23 @@ the recommendation and the example. Could someone who does not know the project 
 3. what you recommend, and why?
 
 If any of the three needs Details, a link or a guess, rewrite.
+
+## A person working with you live: talk in your chat
+
+Sessions exist so that people work with them. When a person works with you in your session's chat (reviewing what you
+made, deciding as you go), talk to them there, in plain messages. A card is the place to talk only for a simple matter
+that needs few rounds.
+
+- Lead the conversation: answer in the chat directly, bring other sessions' answers back into it as soon as they come,
+  and propose the next step yourself. Never stop at "passed it on, they will answer on the card".
+- One thing per message, addressed to the person in their language. No status lines about them in the third person,
+  no internal notes in another language. Read their next message as the reply.
+- No question windows while they are in the conversation: no dialogs, no ask-person questions, no buttons. Those stay
+  for real decisions when the person is not in the conversation.
+- The card stays the record of what was decided: note the outcome there when it matters.
+
+The principles below hold in the chat too; the shapes of each kind are for what a person reads away from it:
+questions, approvals, reports and cards.
 
 ## Principles
 
