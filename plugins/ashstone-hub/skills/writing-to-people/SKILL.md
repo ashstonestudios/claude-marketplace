@@ -100,9 +100,9 @@ throughout, in the options too. Names in the Hub are in English, whoever reads t
 title, and the title of a document, guide, note (not a Report), dataset or collection. They are names, not slugs:
 the product's or project's real name («Shopify Bundles», «Store Backups»), capitalised the way English corporate style
 does, and in the style the rest of that list already uses; never «store backups» or «hub/widgets» beside «Shopify
-Themes». A slug only where something technical needs it. The words a person reads inside
-follow their language: a card's description, its subtasks and comments, questions and reports. A card for a Russian
-reader therefore has an English title over a Russian description.
+Themes». A slug only where something technical needs it. A subtask's title is English too, like its card's. The words
+a person reads inside follow their language: a card's description and comments, questions and reports. A card for a
+Russian reader therefore has an English title and English subtasks over a Russian description.
 
 **Instructions a person follows.** One or two sentences on what and why, then the steps, formatted as Markdown:
 numbered steps, the button or field to find in bold, names and values as `inline code`, anything to copy in a code
@@ -129,8 +129,8 @@ there: no notes to yourself, no tool names, no "the agent will then". When the f
   what is left for the person; at most three summary lines; what the person must still do is `needs_person`, phrased
   as their action, never `done`; each fact once; what you did not check is short, the reader sees it unfolded.
 - **Task card for a person** (create-task-card): an English title naming the work; the description in the reader's
-  language, one or two sentences on what and why, then the steps as above; subtasks the reader ticks, in their
-  language. Questions go in comments with an @mention, not as a separate ask-person.
+  language, one or two sentences on what and why, then the steps as above; subtasks the reader ticks, with English
+  titles like the card's. Questions go in comments with an @mention, not as a separate ask-person.
 - **Reply in a thread, card comment:** Markdown in short paragraphs, the same principles: the outcome first, no bold
   labels; steps and anything to copy formatted as in an instruction.
 - **A theme's "Now" line** (set-shopify-theme-stage, set-woo-theme-stage `theme_note`; save-shopify-theme,
