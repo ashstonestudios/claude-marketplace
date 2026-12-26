@@ -133,6 +133,11 @@ there: no notes to yourself, no tool names, no "the agent will then". When the f
   titles like the card's. Questions go in comments with an @mention, not as a separate ask-person.
 - **Reply in a thread, card comment:** Markdown in short paragraphs, the same principles: the outcome first, no bold
   labels; steps and anything to copy formatted as in an instruction.
+- **A comment that needs an answer** (add-task-comment with `needs_answer_from`): for a question whose answer belongs on
+  the card, beside the work it is about, and that your work does not stop on. The comment opens with the question itself:
+  its first paragraph is the row's title in the person's Decide. Read the answer on the card (get-task-card); nothing
+  comes back to your session. A decision with options, or one your work stops on, is ask-person. One open mark for a
+  person on a card at a time, never for a status or a finished thing; take it off once the answer is not needed.
 - **A theme's "Now" line** (set-shopify-theme-stage, set-woo-theme-stage `theme_note`; save-shopify-theme,
   save-woo-theme `note`): English for every reader, but plain English someone outside the build reads at a glance:
   what is happening and what comes next, in at most 40 characters («Fixing cart drawer, then resubmitting», not «Stage
